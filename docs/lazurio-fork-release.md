@@ -4,10 +4,9 @@ Runbook pro vydávání Lazurio Vaultwardenu. Role:
 
 - **Steward** (dnes Pablo, `agentrozjedemeai`) vydání připravuje: přestavbu,
   testy a review kandidáta.
-- **Organization Admin** (Matěj, `immakermatty`) vytvoří tag a vydání schválí
-  v GitHub environmentu `release`. Tag `v*-lazurio.*` smí vytvořit jen
-  Organization Admin. Matěj 2026-10-11 pověřil agenta, aby obojí dělal jeho
-  jménem, když k tomu dá pokyn.
+- **Organization Admin** vytvoří chráněný tag `v*-lazurio.*`.
+- **Nezávislý schvalovatel** ověří kandidáta a rozhodne o konkrétním vydání.
+  Kdo vytvořil tag nebo spustil běh, nesmí své nasazení schválit.
 
 ## Co je tenhle fork a proč
 
@@ -358,13 +357,17 @@ nepoužívej a vydej další `N`.
 
 ## Schválení
 
-Až jsou `Verify tag, source and CI` a `Build the patched web vault` zelené,
-schválí běh Matěj (nebo agent jeho jménem) v GitHubu: běh → Review deployments
-→ `release` → Approve. Stejně funguje API `pending_deployments`. Jediný
-povinný schvalovatel je Matěj. Environment dovoluje schválit vlastní běh,
-protože tag vytváří Admin. Druhou kontrolu dělá Steward review kandidáta před
-zavedením do `main`. Když si vydání rozmyslíš, běh odmítni (Reject) a nic se
-nepublikuje.
+Vyžaduj posudek kandidáta od Stewarda a úspěšné kontroly
+`Verify tag, source and CI` a `Build the patched web vault`. Ověř autora tagu,
+původního spouštěče i spouštěče opakování a osoby, které účty zastupují.
+Vlastní práci neschvaluj. Agent potřebuje dohledatelný výslovný pokyn
+zastupovaného zakladatele pro konkrétní repozitář, tag, zdrojový commit,
+běh a pokus. Při změně, odvolání nebo nejasné identitě zastav.
+
+Po ověření nastavení níže stačí souhlas jednoho nezávislého zakladatele
+v GitHubu přes Review deployments → `release` → Approve. Ulož doklad
+o rozhodnutí k vydání. Dokud oprávněný nezávislý schvalovatel chybí,
+vydání čeká. Dosavadní možnost potvrdit vlastní běh nepoužívej.
 
 ## Ověření publikovaného vydání
 
@@ -501,9 +504,10 @@ zůstává zapsaný pro kontrolu:
 ## Jednorázové nastavení (Admin)
 
 - Environment `release`:
-  - povinný schvalovatel Matěj (`immakermatty`). Schválení vlastního běhu je
-    povolené, protože tag vytváří Admin. Matěj 2026-10-11 pověřil agenta
-    vydat a schválit vydání jeho jménem; Steward vydání připravuje a reviewuje;
+  - cílem je zachovat stávajícího schvalovatele a přidat oba další
+    zakladatele jako přímé schvalovatele. Před použitím ověř
+    `prevent_self_review=true` a `can_admins_bypass=false`.
+    Tento postup sám nikomu přístup neuděluje.
   - deployment refs jen tagy `v*-lazurio.*`;
   - proměnná `LAZURIO_VAULTWARDEN_RELEASE_CONTROL=reviewed-v1`. Publish bez ní
     skončí dřív, než cokoli zapíše. To chrání před environmentem, který by
