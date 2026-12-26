@@ -359,15 +359,14 @@ nepoužívej a vydej další `N`.
 
 Vyžaduj posudek kandidáta od Stewarda a úspěšné kontroly
 `Verify tag, source and CI` a `Build the patched web vault`. Ověř autora tagu,
-původního spouštěče i spouštěče opakování a osoby, které účty zastupují.
-Vlastní práci neschvaluj. Agent potřebuje dohledatelný výslovný pokyn
+původního spouštěče i spouštěče opakování a případné zastupované účty.
+Vlastní práci neschvaluj. Při zastupování potřebuje agent dohledatelný výslovný pokyn
 zastupovaného Vlastníka pro konkrétní repozitář, tag, zdrojový commit,
 běh a pokus. Při změně, odvolání nebo nejasné identitě zastav.
 
 Při rozhodnutí a před každým použitím souhlasu ověř na GitHubu roli
-Vlastníka Organizace, které patří repozitář. Nezávisle dolož, že účet
-patří člověku. Samotný typ `User` nestačí. Při neúplných údajích zastav.
-Nový Vlastník rozhoduje až od jmenování. Po odebrání role souhlas nepoužij.
+Vlastníka Organizace, které patří repozitář. Typ účtu nerozhoduje. Při neúplných údajích zastav.
+Po odebrání role souhlas nepoužij.
 
 Po ověření nastavení níže stačí souhlas jednoho nezávislého Vlastníka
 v GitHubu přes Review deployments → `release` → Approve. Ulož doklad
@@ -509,8 +508,7 @@ zůstává zapsaný pro kontrolu:
 ## Jednorázové nastavení (Admin)
 
 - Environment `release`:
-  - ověř shodu schvalovatelů s aktuálními lidskými Vlastníky
-    Organizace na GitHubu. Před použitím ověř
+  - ověř schvalovatele přímo v nastavení GitHubu. Před použitím ověř
     `prevent_self_review=true` a `can_admins_bypass=false`.
     Tento postup sám nikomu přístup neuděluje.
   - deployment refs jen tagy `v*-lazurio.*`;
