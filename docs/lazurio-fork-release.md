@@ -361,10 +361,15 @@ Vyžaduj posudek kandidáta od Stewarda a úspěšné kontroly
 `Verify tag, source and CI` a `Build the patched web vault`. Ověř autora tagu,
 původního spouštěče i spouštěče opakování a osoby, které účty zastupují.
 Vlastní práci neschvaluj. Agent potřebuje dohledatelný výslovný pokyn
-zastupovaného zakladatele pro konkrétní repozitář, tag, zdrojový commit,
+zastupovaného Vlastníka pro konkrétní repozitář, tag, zdrojový commit,
 běh a pokus. Při změně, odvolání nebo nejasné identitě zastav.
 
-Po ověření nastavení níže stačí souhlas jednoho nezávislého zakladatele
+Při rozhodnutí a před každým použitím souhlasu ověř na GitHubu roli
+Vlastníka Organizace, které patří repozitář. Nezávisle dolož, že účet
+patří člověku. Samotný typ `User` nestačí. Při neúplných údajích zastav.
+Nový Vlastník rozhoduje až od jmenování. Po odebrání role souhlas nepoužij.
+
+Po ověření nastavení níže stačí souhlas jednoho nezávislého Vlastníka
 v GitHubu přes Review deployments → `release` → Approve. Ulož doklad
 o rozhodnutí k vydání. Dokud oprávněný nezávislý schvalovatel chybí,
 vydání čeká. Dosavadní možnost potvrdit vlastní běh nepoužívej.
@@ -504,8 +509,8 @@ zůstává zapsaný pro kontrolu:
 ## Jednorázové nastavení (Admin)
 
 - Environment `release`:
-  - cílem je zachovat stávajícího schvalovatele a přidat oba další
-    zakladatele jako přímé schvalovatele. Před použitím ověř
+  - ověř shodu schvalovatelů s aktuálními lidskými Vlastníky
+    Organizace na GitHubu. Před použitím ověř
     `prevent_self_review=true` a `can_admins_bypass=false`.
     Tento postup sám nikomu přístup neuděluje.
   - deployment refs jen tagy `v*-lazurio.*`;
